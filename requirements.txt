@@ -1,0 +1,7 @@
+crewai
+crewai-tools
+fastapi
+uvicorn[standard]
+ddgs
+pandas
+pydantic
