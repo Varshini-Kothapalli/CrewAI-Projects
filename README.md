@@ -1,19 +1,21 @@
 # CrewAI Projects
 
-A collection of 10 Agentic AI projects developed using CrewAI and FastAPI.
+A collection of 10 Agentic AI projects built using CrewAI and FastAPI. This repository demonstrates different agent architectures, including sequential and hierarchical crews, parallel tasks, custom tools, routing, and human-in-the-loop workflows.
 
 ## Projects
 
-1. Blog Generation
-2. Competitor Analysis
-3. Meeting Notes Generator
-4. Data Report Generator
-5. Customer Support Flow
-6. Resume Screening Flow
-7. Bug Triage Flow
-8. Content Repurposing Flow
-9. Lead Qualification Flow
-10. Approval Report Flow
+| # | Project Name | Description |
+|---|---|---|
+| 1 | Blog Generation | Generates structured blog posts using AI agents. |
+| 2 | Competitor Analysis | Analyzes competitors and generates comparative reports. |
+| 3 | Meeting Notes Generator | Summarizes meeting discussions and extracts important action items. |
+| 4 | Data Report Generator | Analyzes datasets and generates structured reports. |
+| 5 | Customer Support Flow | Classifies customer queries and routes them to appropriate support categories. |
+| 6 | Resume Screening Flow | Evaluates resumes against job descriptions. |
+| 7 | Bug Triage Flow | Classifies software issues and generates triage recommendations. |
+| 8 | Content Repurposing Flow | Converts content into multiple formats for different platforms. |
+| 9 | Lead Qualification Flow | Evaluates leads and generates suitable follow-up recommendations. |
+| 10 | Approval Report Flow | Generates reports and supports human review, approval, and revisions. |
 
 ## Technologies Used
 
@@ -21,42 +23,119 @@ A collection of 10 Agentic AI projects developed using CrewAI and FastAPI.
 - CrewAI
 - CrewAI Tools
 - FastAPI
+- Google Gemini API
 - Pydantic
+- Pandas
+
+## Project Structure
+
+```text
+CrewAI-Projects/
+│
+├── app.py
+├── requirements.txt
+└── README.md
+```
+
+All 10 projects are integrated into a single FastAPI application.
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Varshini-Kothapalli/CrewAI-Projects.git
+cd CrewAI-Projects
+```
+
+### 2. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Configure Gemini API Key
+
+Set your Gemini API key as an environment variable.
+
+Windows PowerShell:
+
+```powershell
+$env:GEMINI_API_KEY="your-api-key"
+```
+
+### 4. Run the application
+
+```bash
+uvicorn app:app --reload
+```
+
+### 5. Open API Documentation
+
+```text
+http://127.0.0.1:8000/docs
+```
 
 ## API Endpoints
 
-| Endpoint | Project |
-|---|---|
-| `/agent1` | Blog Generation |
-| `/agent2` | Competitor Analysis |
-| `/agent3` | Meeting Notes Generator |
-| `/agent4` | Data Report Generator |
-| `/agent5` | Customer Support Flow |
-| `/agent6` | Resume Screening Flow |
-| `/agent7` | Bug Triage Flow |
-| `/agent8` | Content Repurposing Flow |
-| `/agent9` | Lead Qualification Flow |
-| `/agent10` | Approval Report Flow |
-| `/agent10/review` | Review and Approval |
+All projects are accessible through individual FastAPI endpoints.
 
-## Setup Instructions
+| Method | Endpoint | Project |
+|---|---|---|
+| POST | `/agent1` | Blog Generation |
+| POST | `/agent2` | Competitor Analysis |
+| POST | `/agent3` | Meeting Notes Generator |
+| POST | `/agent4` | Data Report Generator |
+| POST | `/agent5` | Customer Support Flow |
+| POST | `/agent6` | Resume Screening Flow |
+| POST | `/agent7` | Bug Triage Flow |
+| POST | `/agent8` | Content Repurposing Flow |
+| POST | `/agent9` | Lead Qualification Flow |
+| POST | `/agent10` | Approval Report Flow |
+| POST | `/agent10/review` | Report Review and Approval |
 
-1. Clone the repository.
-2. Install dependencies:
+### Example Request
 
-   `pip install -r requirements.txt`
+```json
+{
+  "input": "Write a blog about Artificial Intelligence."
+}
+```
 
-3. Set the `GEMINI_API_KEY` environment variable.
-4. Start the FastAPI server:
+### Example Response
 
-   `uvicorn app:app --host 0.0.0.0 --port 8000`
+```json
+{
+  "output": "Generated content..."
+}
+```
 
-5. Open `/docs` to test the API endpoints using Swagger UI.
+The exact input fields depend on the project.
 
-## Environment Variables
+## Deployment
 
-- `GEMINI_API_KEY` – API key required for Gemini integration.
+The application is deployed using Render.
 
-## Author
+**Live Backend:** https://crewai-projects-wkfy.onrender.com
 
-Varshini Kothapalli
+**API Documentation:** https://crewai-projects-wkfy.onrender.com/docs
+
+The application uses the following deployment configuration:
+
+Build Command:
+
+```bash
+pip install -r requirements.txt
+```
+
+Start Command:
+
+```bash
+uvicorn app:app --host 0.0.0.0 --port $PORT
+```
+
+Environment Variable:
+
+```text
+GEMINI_API_KEY
+```
